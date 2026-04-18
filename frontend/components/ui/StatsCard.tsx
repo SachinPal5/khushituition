@@ -1,20 +1,17 @@
+'use client'
+
 interface StatsCardProps {
   title: string;
-  value: string | number;
-  icon: React.ReactNode;
-  color: string;
+  value: string;
+  trend: string;
 }
 
-export default function StatsCard({ title, value, icon, color }: StatsCardProps) {
+export function StatsCard({ title, value, trend }: StatsCardProps) {
   return (
-    <div className="bg-white p-6 rounded-2xl shadow-lg border border-gray-100 hover:shadow-xl transition-shadow">
-      <div className="flex items-center justify-between mb-4">
-        <div className={`p-3 ${color}/10 rounded-xl`}>
-          {icon}
-        </div>
-        <div className="text-3xl font-bold text-navy">{value}</div>
-      </div>
-      <h3 className="font-bold text-lg text-navy">{title}</h3>
+    <div className="bg-card rounded-xl border p-6 space-y-3 shadow-sm hover:shadow-md transition-shadow">
+      <h3 className="text-sm font-medium text-muted-foreground">{title}</h3>
+      <p className="text-3xl font-bold">{value}</p>
+      <p className="text-xs font-medium text-green-600">{trend} from last week</p>
     </div>
   );
 }
